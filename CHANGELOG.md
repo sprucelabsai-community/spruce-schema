@@ -1,3 +1,8 @@
+## <small>35.0.3 (2026-12-15)</small>
+
+* patch: expandValues rejects __proto__/constructor/prototype key segments (prototype pollution fix) ([86097e1](https://github.com/[secure]ai-community/spruce-schema/commit/86097e1))
+* patch: give the prototype-key test its own schema so tsc passes in CI ([7d9dc32](https://github.com/[secure]ai-community/spruce-schema/commit/7d9dc32))
+
 ## <small>35.0.2 (2026-10-16)</small>
 
 * Merge branch 'master' of github.com:[secure]ai/spruce-schema ([6da90a6](https://github.com/[secure]ai-community/spruce-schema/commit/6da90a6))
