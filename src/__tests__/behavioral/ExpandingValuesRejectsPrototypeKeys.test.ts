@@ -1,5 +1,6 @@
 import { test, assert, errorAssert } from '@sprucelabs/test-utils'
 import AbstractSchemaTest from '../../AbstractSchemaTest'
+import buildSchema from '../../utilities/buildSchema'
 import expandValues from '../../utilities/expandValues'
 import normalizeSchemaValues from '../../utilities/normalizeSchemaValues'
 
@@ -29,7 +30,7 @@ export default class ExpandingValuesRejectsPrototypeKeysTest extends AbstractSch
     @test()
     protected static normalizeSchemaValuesRejectsUnsafeKeys() {
         const err = assert.doesThrow(() =>
-            normalizeSchemaValues(this.personSchema, {
+            normalizeSchemaValues(personSchema, {
                 firstName: 'bob',
                 '__proto__.polluted': 'yes',
             } as any)
@@ -68,3 +69,14 @@ export default class ExpandingValuesRejectsPrototypeKeysTest extends AbstractSch
         assert.isFalse('polluted' in {})
     }
 }
+
+const personSchema = buildSchema({
+    id: 'expandValuesTestPerson',
+    name: 'Expand values test person',
+    fields: {
+        firstName: {
+            type: 'text',
+            isRequired: true,
+        },
+    },
+})
